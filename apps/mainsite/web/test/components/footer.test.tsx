@@ -1,7 +1,7 @@
 import {render, screen, fireEvent, within} from '@testing-library/react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 import Footer from '@/components/Footer'
-import {CHAPTER_EMAIL, PORTAL_SIGNUP_URL, SOCIAL_LINKS} from '@/lib/site'
+import {ORGANIZATION, PORTAL_SIGNUP_URL, SOCIAL_LINKS} from '@/lib/site'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -41,12 +41,26 @@ describe('Footer', () => {
     }
   })
 
-  it('renders the chapter email as a mailto link', () => {
+  it('links to the contact page instead of a shared inbox', () => {
     render(<Footer />)
-    expect(screen.getByRole('link', {name: CHAPTER_EMAIL})).toHaveAttribute(
+    expect(screen.getByRole('link', {name: 'Contact the board'})).toHaveAttribute(
       'href',
-      `mailto:${CHAPTER_EMAIL}`,
+      '/contact',
     )
+    for (const link of screen.getAllByRole('link')) {
+      expect(link.getAttribute('href')).not.toMatch(/^mailto:/)
+    }
+  })
+
+  it('shows the organization details nonprofit verifiers look for', () => {
+    render(<Footer />)
+    expect(screen.getByText(ORGANIZATION.registration.value)).toBeInTheDocument()
+    for (const line of ORGANIZATION.address) {
+      expect(screen.getByText(line)).toBeInTheDocument()
+    }
+    expect(
+      screen.getByText(`${ORGANIZATION.domain} is the official website and domain of ${ORGANIZATION.legalName}.`),
+    ).toBeInTheDocument()
   })
 
   it('renders a labeled link for every social profile', () => {

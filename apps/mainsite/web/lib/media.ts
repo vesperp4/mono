@@ -114,6 +114,30 @@ export const LEADERSHIP = [
   { role: "Mentor", name: "Prof. Wence López" },
 ];
 
+// The chapter's story for /about. Entries marked TBD wait on the board's
+// confirmed dates and wording.
+export const HISTORY = {
+  intro:
+    "VESPER P4 was founded by four graduate students in PUPR's ECECS Department who saw that the department only had clubs for single disciplines. They set out to build one association where cybersecurity, artificial intelligence, engineering, and national security meet.",
+  milestones: [
+    {
+      date: "TBD: founding date",
+      title: "Founded",
+      text: "Four founders, one for each pillar, establish VESPER P4 as a student association within the ECECS Department.",
+    },
+    {
+      date: "TBD: date",
+      title: "First board elected",
+      text: "The chapter elects its first board and opens membership to ECECS and PUPR students.",
+    },
+    {
+      date: "TBD: date",
+      title: "Digital home launched",
+      text: "vesperp4.com, the member portal, and VesperP4 TV go live, built and run by chapter members.",
+    },
+  ],
+};
+
 export const OBJECTIVES = [
   "Promote applied learning and technical excellence across the four pillars.",
   "Encourage interdisciplinary thinking and real-world problem solving.",

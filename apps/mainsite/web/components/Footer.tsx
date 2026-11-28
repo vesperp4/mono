@@ -3,8 +3,9 @@
 import { useRef, useState, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CHAPTER_EMAIL, PORTAL_SIGNUP_URL, SOCIAL_LINKS } from "@/lib/site";
+import { PORTAL_SIGNUP_URL, SOCIAL_LINKS } from "@/lib/site";
 import { SocialIcon } from "./SocialIcons";
+import OrganizationDetails from "./OrganizationDetails";
 
 const TEXT = "VESPER P4";
 const LETTERS = TEXT.split("");
@@ -172,14 +173,13 @@ export default function Footer() {
                 Connect
               </span>
 
-              {/* Email */}
-              <a
-                href={`mailto:${CHAPTER_EMAIL}`}
+              <Link
+                href="/contact"
                 className="text-sm font-medium transition-opacity duration-200 hover:opacity-70 w-fit"
                 style={{ color: "#2563eb" }}
               >
-                {CHAPTER_EMAIL}
-              </a>
+                Contact the board
+              </Link>
 
               {/* Social icon buttons */}
               <div className="flex items-center gap-3">
@@ -196,6 +196,8 @@ export default function Footer() {
                   </a>
                 ))}
               </div>
+
+              <OrganizationDetails />
             </div>
 
           </div>

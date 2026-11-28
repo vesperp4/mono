@@ -4,7 +4,8 @@ import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 import SectionTitle from "@/components/SectionTitle";
 import { SocialIcon } from "@/components/SocialIcons";
-import { CHAPTER_EMAIL, PORTAL_SIGNUP_URL, SOCIAL_LINKS } from "@/lib/site";
+import OrganizationDetails from "@/components/OrganizationDetails";
+import { BOARD_CONTACTS, PORTAL_SIGNUP_URL, SOCIAL_LINKS } from "@/lib/site";
 
 const DESCRIPTION =
   "Reach VESPER P4 — the student association uniting cybersecurity, AI, engineering, and national security at PUPR's ECECS Department.";
@@ -26,26 +27,37 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title="Get in Touch."
-        description="Questions, ideas, collaborations — the chapter is one email away."
+        description="Questions, ideas, collaborations: write to the board directly."
       />
 
       <section className="bg-white py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-            {/* Email — the primary channel */}
+            {/* Board contacts, the primary channel */}
             <div className="lg:col-span-7">
               <p className="text-xs font-semibold tracking-[0.25em] uppercase text-zinc-500 mb-6">
-                Email
+                Board contacts
               </p>
-              <a
-                href={`mailto:${CHAPTER_EMAIL}`}
-                className="text-3xl md:text-5xl font-bold tracking-tight text-zinc-900 hover:opacity-60 transition-opacity duration-300 break-all"
-              >
-                {CHAPTER_EMAIL}
-              </a>
-              <p className="mt-8 text-sm md:text-base text-zinc-500 leading-relaxed max-w-md">
-                The fastest way to reach the board — questions, event ideas, and collaboration
-                proposals are all welcome.
+              <ul className="flex flex-col gap-10">
+                {BOARD_CONTACTS.map((contact) => (
+                  <li key={contact.role}>
+                    <p className="text-xs font-semibold tracking-widest uppercase text-zinc-400 mb-2">
+                      {contact.role}
+                    </p>
+                    <p className="text-xl md:text-2xl font-bold tracking-tight text-zinc-900 mb-1">
+                      {contact.name}
+                    </p>
+                    <a
+                      href={`mailto:${contact.email}`}
+                      className="text-base md:text-lg text-zinc-600 hover:text-zinc-900 transition-colors duration-200 break-all"
+                    >
+                      {contact.email}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-10 text-sm md:text-base text-zinc-500 leading-relaxed max-w-md">
+                Questions, event ideas, and collaboration proposals are all welcome.
               </p>
             </div>
 
@@ -76,11 +88,7 @@ export default function ContactPage() {
                 <p className="text-xs font-semibold tracking-[0.25em] uppercase text-zinc-500 mb-6">
                   Find us
                 </p>
-                <p className="text-sm md:text-base text-zinc-600 leading-relaxed">
-                  Polytechnic University of Puerto Rico
-                  <br />
-                  ECECS Department
-                </p>
+                <OrganizationDetails />
               </div>
             </div>
           </div>

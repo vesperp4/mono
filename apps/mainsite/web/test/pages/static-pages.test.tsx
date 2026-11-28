@@ -3,8 +3,8 @@ import {describe, expect, it, vi} from 'vitest'
 import AboutPage, {metadata as aboutMetadata} from '@/app/about/page'
 import ContactPage, {metadata as contactMetadata} from '@/app/contact/page'
 import ProjectsPage, {metadata as projectsMetadata} from '@/app/projects/page'
-import {CHAPTER_EMAIL, PORTAL_SIGNUP_URL} from '@/lib/site'
-import {PILLARS} from '@/lib/media'
+import {BOARD_CONTACTS, ORGANIZATION, PORTAL_SIGNUP_URL} from '@/lib/site'
+import {HISTORY, PILLARS} from '@/lib/media'
 
 vi.mock('next/navigation', () => ({usePathname: () => '/about'}))
 
@@ -23,6 +23,15 @@ describe('/about', () => {
     // Reused home sections come along.
     expect(screen.getByRole('heading', {name: 'Why VESPER?'})).toBeInTheDocument()
     expect(screen.getByRole('heading', {name: 'What We Do.'})).toBeInTheDocument()
+  })
+
+  it('tells the chapter history with every milestone', () => {
+    render(<AboutPage />)
+    expect(screen.getByRole('heading', {name: 'Our Story.'})).toBeInTheDocument()
+    expect(screen.getByText(HISTORY.intro)).toBeInTheDocument()
+    for (const milestone of HISTORY.milestones) {
+      expect(screen.getByRole('heading', {name: milestone.title})).toBeInTheDocument()
+    }
   })
 })
 
@@ -52,13 +61,29 @@ describe('/contact', () => {
     expect(contactMetadata.description).toBeTruthy()
   })
 
-  it('renders the chapter email as the primary mailto link', () => {
+  it('lists named board contacts with their own mailto links', () => {
     render(<ContactPage />)
-    // The email appears in the contact body and again in the footer.
-    const emailLinks = screen.getAllByRole('link', {name: CHAPTER_EMAIL})
-    expect(emailLinks.length).toBeGreaterThan(0)
-    for (const link of emailLinks) {
-      expect(link).toHaveAttribute('href', `mailto:${CHAPTER_EMAIL}`)
+    expect(BOARD_CONTACTS.length).toBeGreaterThan(0)
+    for (const contact of BOARD_CONTACTS) {
+      expect(screen.getByText(contact.name)).toBeInTheDocument()
+      expect(screen.getByRole('link', {name: contact.email})).toHaveAttribute(
+        'href',
+        `mailto:${contact.email}`,
+      )
+    }
+  })
+
+  it('shows no generic shared inbox', () => {
+    render(<ContactPage />)
+    expect(document.body.textContent).not.toMatch(/\b(info|contact|hello|admin)@/i)
+  })
+
+  it('shows the registration ID and physical address', () => {
+    render(<ContactPage />)
+    // Rendered in the contact body and again in the footer.
+    expect(screen.getAllByText(ORGANIZATION.registration.value).length).toBeGreaterThan(0)
+    for (const line of ORGANIZATION.address) {
+      expect(screen.getAllByText(line).length).toBeGreaterThan(0)
     }
   })
 
