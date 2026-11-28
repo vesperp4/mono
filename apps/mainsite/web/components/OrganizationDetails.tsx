@@ -14,9 +14,15 @@ export default function OrganizationDetails({ className = "" }: { className?: st
         </div>
         <div>
           <dt className="text-[10px] font-semibold tracking-[0.25em] uppercase text-zinc-400">
-            {ORGANIZATION.registration.label}
+            EIN
           </dt>
-          <dd>{ORGANIZATION.registration.value}</dd>
+          <dd>{ORGANIZATION.ein}</dd>
+        </div>
+        <div>
+          <dt className="text-[10px] font-semibold tracking-[0.25em] uppercase text-zinc-400">
+            Tax status
+          </dt>
+          <dd>{ORGANIZATION.taxStatus}</dd>
         </div>
         <div>
           <dt className="text-[10px] font-semibold tracking-[0.25em] uppercase text-zinc-400">

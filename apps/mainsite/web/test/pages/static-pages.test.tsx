@@ -3,7 +3,7 @@ import {describe, expect, it, vi} from 'vitest'
 import AboutPage, {metadata as aboutMetadata} from '@/app/about/page'
 import ContactPage, {metadata as contactMetadata} from '@/app/contact/page'
 import ProjectsPage, {metadata as projectsMetadata} from '@/app/projects/page'
-import {BOARD_CONTACTS, ORGANIZATION, PORTAL_SIGNUP_URL} from '@/lib/site'
+import {CONTACTS, ORGANIZATION, PORTAL_SIGNUP_URL} from '@/lib/site'
 import {HISTORY, PILLARS} from '@/lib/media'
 
 vi.mock('next/navigation', () => ({usePathname: () => '/about'}))
@@ -61,10 +61,15 @@ describe('/contact', () => {
     expect(contactMetadata.description).toBeTruthy()
   })
 
-  it('lists named board contacts with their own mailto links', () => {
+  it('lists the four founders, president first, with their own mailto links', () => {
     render(<ContactPage />)
-    expect(BOARD_CONTACTS.length).toBeGreaterThan(0)
-    for (const contact of BOARD_CONTACTS) {
+    expect(CONTACTS.map((c) => c.role)).toEqual([
+      'President',
+      'Vice President',
+      'Public Relations',
+      'Founder',
+    ])
+    for (const contact of CONTACTS) {
       expect(screen.getByText(contact.name)).toBeInTheDocument()
       expect(screen.getByRole('link', {name: contact.email})).toHaveAttribute(
         'href',
@@ -78,10 +83,10 @@ describe('/contact', () => {
     expect(document.body.textContent).not.toMatch(/\b(info|contact|hello|admin)@/i)
   })
 
-  it('shows the registration ID and physical address', () => {
+  it('shows the EIN and physical address', () => {
     render(<ContactPage />)
     // Rendered in the contact body and again in the footer.
-    expect(screen.getAllByText(ORGANIZATION.registration.value).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(ORGANIZATION.ein).length).toBeGreaterThan(0)
     for (const line of ORGANIZATION.address) {
       expect(screen.getAllByText(line).length).toBeGreaterThan(0)
     }

@@ -178,7 +178,7 @@ export default function Footer() {
                 className="text-sm font-medium transition-opacity duration-200 hover:opacity-70 w-fit"
                 style={{ color: "#2563eb" }}
               >
-                Contact the board
+                Contact us
               </Link>
 
               {/* Social icon buttons */}

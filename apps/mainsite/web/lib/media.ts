@@ -126,9 +126,9 @@ export const HISTORY = {
       text: "Four founders, one for each pillar, establish VESPER P4 as a student association within the ECECS Department.",
     },
     {
-      date: "TBD: date",
-      title: "First board elected",
-      text: "The chapter elects its first board and opens membership to ECECS and PUPR students.",
+      date: "April 2026",
+      title: "Recognized as a 501(c)(3) nonprofit",
+      text: "The IRS recognizes VESPER P4 as a tax-exempt 501(c)(3) organization under EIN 66-1127917.",
     },
     {
       date: "TBD: date",

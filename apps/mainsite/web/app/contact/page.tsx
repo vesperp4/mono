@@ -5,7 +5,7 @@ import PageHeader from "@/components/PageHeader";
 import SectionTitle from "@/components/SectionTitle";
 import { SocialIcon } from "@/components/SocialIcons";
 import OrganizationDetails from "@/components/OrganizationDetails";
-import { BOARD_CONTACTS, PORTAL_SIGNUP_URL, SOCIAL_LINKS } from "@/lib/site";
+import { CONTACTS, PORTAL_SIGNUP_URL, SOCIAL_LINKS } from "@/lib/site";
 
 const DESCRIPTION =
   "Reach VESPER P4 — the student association uniting cybersecurity, AI, engineering, and national security at PUPR's ECECS Department.";
@@ -27,19 +27,19 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title="Get in Touch."
-        description="Questions, ideas, collaborations: write to the board directly."
+        description="Questions, ideas, collaborations: write to the founders directly."
       />
 
       <section className="bg-white py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-            {/* Board contacts, the primary channel */}
+            {/* Founder contacts, the primary channel */}
             <div className="lg:col-span-7">
               <p className="text-xs font-semibold tracking-[0.25em] uppercase text-zinc-500 mb-6">
-                Board contacts
+                Founders
               </p>
               <ul className="flex flex-col gap-10">
-                {BOARD_CONTACTS.map((contact) => (
+                {CONTACTS.map((contact) => (
                   <li key={contact.role}>
                     <p className="text-xs font-semibold tracking-widest uppercase text-zinc-400 mb-2">
                       {contact.role}

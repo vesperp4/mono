@@ -43,7 +43,7 @@ describe('Footer', () => {
 
   it('links to the contact page instead of a shared inbox', () => {
     render(<Footer />)
-    expect(screen.getByRole('link', {name: 'Contact the board'})).toHaveAttribute(
+    expect(screen.getByRole('link', {name: 'Contact us'})).toHaveAttribute(
       'href',
       '/contact',
     )
@@ -54,7 +54,8 @@ describe('Footer', () => {
 
   it('shows the organization details nonprofit verifiers look for', () => {
     render(<Footer />)
-    expect(screen.getByText(ORGANIZATION.registration.value)).toBeInTheDocument()
+    expect(screen.getByText(ORGANIZATION.ein)).toBeInTheDocument()
+    expect(screen.getByText(ORGANIZATION.taxStatus)).toBeInTheDocument()
     for (const line of ORGANIZATION.address) {
       expect(screen.getByText(line)).toBeInTheDocument()
     }
