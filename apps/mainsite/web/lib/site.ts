@@ -34,7 +34,7 @@ const CONTACT_EMAILS: Record<string, string> = {
   "Ramon L. Collazo Irizarry": "ramon.collazo.irizarry@vesperp4.com",
 };
 
-const CONTACT_ORDER = ["President", "Vice President", "Public Relations", "Founder"];
+const CONTACT_ORDER = ["President", "Vice President", "Public Relations", "CTO"];
 
 export const CONTACTS = FOUNDERS.filter((f) => f.name in CONTACT_EMAILS)
   .map((f) => ({ role: f.role, name: f.name, email: CONTACT_EMAILS[f.name] }))

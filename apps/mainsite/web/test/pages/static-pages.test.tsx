@@ -67,7 +67,7 @@ describe('/contact', () => {
       'President',
       'Vice President',
       'Public Relations',
-      'Founder',
+      'CTO',
     ])
     for (const contact of CONTACTS) {
       expect(screen.getByText(contact.name)).toBeInTheDocument()
