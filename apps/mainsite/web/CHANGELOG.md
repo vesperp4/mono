@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/vesperp4/mono/compare/mainsite-web-v0.6.0...mainsite-web-v0.7.0) (2026-11-30)
+
+
+### Features
+
+* **mainsite:** add history, organization details and named contacts for nonprofit verification ([#336](https://github.com/vesperp4/mono/issues/336)) ([1b5c88d](https://github.com/vesperp4/mono/commit/1b5c88da1a1eba6c56e299ffd297ecaaae49b460))
+
 ## [0.6.0](https://github.com/vesperp4/mono/compare/mainsite-web-v0.5.3...mainsite-web-v0.6.0) (2026-09-22)
 
 
