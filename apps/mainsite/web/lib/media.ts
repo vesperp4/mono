@@ -101,7 +101,7 @@ export const FOUNDERS = [
     accentColor: "#A78BFA",
     image: MEDIA.founderPhotos.engineering,
     meaning: "Building the foundations of tomorrow. The Amethyst Star powers innovation.",
-    role: "Founder",
+    role: "CTO",
   },
 ];
 
@@ -113,6 +113,40 @@ export const LEADERSHIP = [
   { role: "Public Relations", name: "Jesiel J. Carro Luna" },
   { role: "Mentor", name: "Prof. Wence López" },
 ];
+
+// The chapter's story for /about, oldest first. Website dates come from the
+// repo history (first deploy, portal custom domain).
+export const HISTORY = {
+  intro:
+    "VESPER P4 was founded by four graduate students in PUPR's ECECS Department who saw that the department only had clubs for single disciplines. They set out to build one association where cybersecurity, artificial intelligence, engineering, and national security meet.",
+  milestones: [
+    {
+      date: "November 2025",
+      title: "The idea",
+      text: "Four graduate students, one for each pillar, start shaping an association that brings their disciplines together.",
+    },
+    {
+      date: "March 2026",
+      title: "Recognized by the university",
+      text: "Polytechnic University of Puerto Rico recognizes VESPER P4 as a student association within the ECECS Department.",
+    },
+    {
+      date: "April 2026",
+      title: "Recognized as a 501(c)(3) nonprofit",
+      text: "The IRS recognizes VESPER P4 as a tax-exempt 501(c)(3) organization under EIN 66-1127917.",
+    },
+    {
+      date: "April 2026",
+      title: "vesperp4.com goes online",
+      text: "The chapter's website launches, built and run by chapter members.",
+    },
+    {
+      date: "June 2026",
+      title: "Member portal opens",
+      text: "portal.vesperp4.com launches so students can apply for membership online.",
+    },
+  ],
+};
 
 export const OBJECTIVES = [
   "Promote applied learning and technical excellence across the four pillars.",

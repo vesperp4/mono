@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 import About from "@/components/About";
+import History from "@/components/History";
 import MissionVision from "@/components/MissionVision";
 import ObjectivesList from "@/components/ObjectivesList";
 import SectionTitle from "@/components/SectionTitle";
@@ -37,6 +38,9 @@ export default function AboutPage() {
 
       {/* Why VESPER — reused home section (white) */}
       <About />
+
+      {/* History (zinc-50) */}
+      <History />
 
       {/* The four pillars, in depth (black) */}
       <section className="bg-black py-32 md:py-48">
