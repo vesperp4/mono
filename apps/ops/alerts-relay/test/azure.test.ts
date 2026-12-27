@@ -11,9 +11,7 @@ const CONTAINER_APP_ID =
   "/subscriptions/1e180171-becb-40cd-a4a0-52351087be66/resourceGroups/vesperp4-prod-rg/providers/Microsoft.App/containerApps/portal-api-prod";
 
 function alert(
-  essentials: Partial<
-    NonNullable<NonNullable<AzureCommonAlert["data"]>["essentials"]>
-  >,
+  essentials: Partial<NonNullable<NonNullable<AzureCommonAlert["data"]>["essentials"]>>,
 ): AzureCommonAlert {
   return {
     schemaId: "azureMonitorCommonAlertSchema",
@@ -46,49 +44,33 @@ describe("isAzureCommonAlert", () => {
 describe("environmentFromResourceId", () => {
   it("reads the env out of the vesperp4-<env>-rg resource group", () => {
     expect(environmentFromResourceId(CONTAINER_APP_ID)).toBe("prod");
-    expect(
-      environmentFromResourceId(CONTAINER_APP_ID.replace("prod", "dev")),
-    ).toBe("dev");
+    expect(environmentFromResourceId(CONTAINER_APP_ID.replace("prod", "dev"))).toBe("dev");
   });
 
   it("tolerates the lowercase 'resourcegroups' Azure sometimes emits", () => {
     expect(
-      environmentFromResourceId(
-        CONTAINER_APP_ID.replace("resourceGroups", "resourcegroups"),
-      ),
+      environmentFromResourceId(CONTAINER_APP_ID.replace("resourceGroups", "resourcegroups")),
     ).toBe("prod");
   });
 
   it("returns undefined rather than guessing on an unknown naming scheme", () => {
     expect(
-      environmentFromResourceId(
-        "/subscriptions/x/resourceGroups/something-else/providers/p/t/n",
-      ),
+      environmentFromResourceId("/subscriptions/x/resourceGroups/something-else/providers/p/t/n"),
     ).toBeUndefined();
   });
 });
 
 describe("formatAzureAlert", () => {
   it("maps Sev0/Sev1 to critical and Sev2 to warning", () => {
-    expect(formatAzureAlert(alert({ severity: "Sev0" })).severity).toBe(
-      "critical",
-    );
-    expect(formatAzureAlert(alert({ severity: "Sev1" })).severity).toBe(
-      "critical",
-    );
-    expect(formatAzureAlert(alert({ severity: "Sev2" })).severity).toBe(
-      "warning",
-    );
+    expect(formatAzureAlert(alert({ severity: "Sev0" })).severity).toBe("critical");
+    expect(formatAzureAlert(alert({ severity: "Sev1" })).severity).toBe("critical");
+    expect(formatAzureAlert(alert({ severity: "Sev2" })).severity).toBe("warning");
     expect(formatAzureAlert(alert({ severity: "Sev4" })).severity).toBe("info");
   });
 
   it("falls back to warning on an unrecognised severity", () => {
-    expect(formatAzureAlert(alert({ severity: "Sev9" })).severity).toBe(
-      "warning",
-    );
-    expect(formatAzureAlert(alert({ severity: undefined })).severity).toBe(
-      "warning",
-    );
+    expect(formatAzureAlert(alert({ severity: "Sev9" })).severity).toBe("warning");
+    expect(formatAzureAlert(alert({ severity: undefined })).severity).toBe("warning");
   });
 
   it("renders a resolved alert as good news whatever the severity", () => {
@@ -140,9 +122,7 @@ describe("formatAzureAlert", () => {
     );
 
     expect(message.link?.url).toContain(
-      encodeURIComponent(
-        "/subscriptions/x/providers/Microsoft.AlertsManagement/alerts/abc",
-      ),
+      encodeURIComponent("/subscriptions/x/providers/Microsoft.AlertsManagement/alerts/abc"),
     );
   });
 

@@ -13,10 +13,7 @@ export default function MissionVision() {
     <section id="mission" className="bg-zinc-950 py-0 overflow-hidden">
       <div className="grid grid-cols-1 lg:grid-cols-2 min-h-screen">
         {/* Left — text */}
-        <div
-          ref={ref}
-          className="flex flex-col justify-center px-6 lg:px-16 py-24 lg:py-32"
-        >
+        <div ref={ref} className="flex flex-col justify-center px-6 lg:px-16 py-24 lg:py-32">
           {/* Mission */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -31,7 +28,10 @@ export default function MissionVision() {
               <ScrambleText text="Advancing knowledge. Building community." />
             </h2>
             <p className="text-base text-zinc-400 leading-relaxed max-w-lg">
-              To cultivate a collaborative academic community that advances knowledge and practical skills across cybersecurity, AI, engineering, national security and defense, while fostering meaningful connections among like-minded individuals passionate about technology and its real-world impact.
+              To cultivate a collaborative academic community that advances knowledge and practical
+              skills across cybersecurity, AI, engineering, national security and defense, while
+              fostering meaningful connections among like-minded individuals passionate about
+              technology and its real-world impact.
             </p>
           </motion.div>
 
@@ -56,7 +56,10 @@ export default function MissionVision() {
               <ScrambleText text="Structured. Inclusive. Driven." />
             </h2>
             <p className="text-base text-zinc-400 leading-relaxed max-w-lg">
-              To provide students with a structured yet inclusive environment to explore advanced technologies, develop hands-on expertise, engage in interdisciplinary discussions, and build a social platform for networking, collaboration, and shared intellectual curiosity.
+              To provide students with a structured yet inclusive environment to explore advanced
+              technologies, develop hands-on expertise, engage in interdisciplinary discussions, and
+              build a social platform for networking, collaboration, and shared intellectual
+              curiosity.
             </p>
           </motion.div>
         </div>

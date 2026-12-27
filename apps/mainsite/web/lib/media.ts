@@ -29,8 +29,7 @@ export const PILLARS = [
     name: "Artificial Intelligence",
     star: "Azure Star",
     accentColor: "#60A5FA",
-    description:
-      "Computational intelligence, data systems, automation, and emerging cognition.",
+    description: "Computational intelligence, data systems, automation, and emerging cognition.",
     video: MEDIA.videos.ai,
     image: MEDIA.images.ai,
   },
@@ -39,8 +38,7 @@ export const PILLARS = [
     name: "Cybersecurity",
     star: "Crimson Star",
     accentColor: "#F87171",
-    description:
-      "Threat detection, active defense, secure systems, and digital resilience.",
+    description: "Threat detection, active defense, secure systems, and digital resilience.",
     video: MEDIA.videos.cyber,
     image: MEDIA.images.cyber,
   },
@@ -73,7 +71,8 @@ export const FOUNDERS = [
     star: "Azure Star",
     accentColor: "#60A5FA",
     image: MEDIA.founderPhotos.ai,
-    meaning: "Guidance through computation. The Azure Star illuminates the path of emerging intelligence.",
+    meaning:
+      "Guidance through computation. The Azure Star illuminates the path of emerging intelligence.",
     role: "Public Relations",
   },
   {

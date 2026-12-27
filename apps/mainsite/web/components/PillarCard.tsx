@@ -80,10 +80,7 @@ export default function PillarCard({
 
         {/* Bottom text */}
         <div className="absolute bottom-0 left-0 right-0 p-6">
-          <div
-            className="w-8 h-px mb-4"
-            style={{ backgroundColor: accentColor }}
-          />
+          <div className="w-8 h-px mb-4" style={{ backgroundColor: accentColor }} />
           <h3 className="text-xl font-bold leading-tight mb-2">
             <span style={{ mixBlendMode: "screen", color: "white" }}>{name}</span>
           </h3>

@@ -43,18 +43,9 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
-        <Link
-          href="/"
-          className="flex items-center gap-3 group"
-          aria-label="VESPER P4 Home"
-        >
+        <Link href="/" className="flex items-center gap-3 group" aria-label="VESPER P4 Home">
           <div className="w-8 h-8 relative">
-            <Image
-              src={MEDIA.logo}
-              alt="VESPER P4 Logo"
-              fill
-              className="object-contain"
-            />
+            <Image src={MEDIA.logo} alt="VESPER P4 Logo" fill className="object-contain" />
           </div>
           <Image
             src={scrolled ? "/vesper-logo-letters-black.svg" : "/vesper-logo-letters-white.svg"}

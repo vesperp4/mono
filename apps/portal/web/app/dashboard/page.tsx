@@ -20,9 +20,7 @@ export default function DashboardPage() {
   if (loading || !member) {
     return (
       <main className="min-h-screen flex items-center justify-center px-6">
-        <p className="text-sm tracking-widest uppercase text-zinc-500">
-          Loading…
-        </p>
+        <p className="text-sm tracking-widest uppercase text-zinc-500">Loading…</p>
       </main>
     );
   }
@@ -47,9 +45,7 @@ export default function DashboardPage() {
               <p className="text-[10px] font-semibold tracking-widest uppercase text-zinc-600 mb-1">
                 Membership
               </p>
-              <p className="text-sm text-zinc-400">
-                Joined {formatJoinDate(member)}
-              </p>
+              <p className="text-sm text-zinc-400">Joined {formatJoinDate(member)}</p>
             </div>
             <StatusBadge status={member.status} />
           </div>
@@ -78,9 +74,7 @@ export default function DashboardPage() {
 
             <div className="border border-zinc-800 p-6 opacity-50">
               <div className="flex items-center justify-between gap-3">
-                <p className="text-sm font-bold text-white">
-                  Chapter Resources
-                </p>
+                <p className="text-sm font-bold text-white">Chapter Resources</p>
                 <span className="text-[9px] font-semibold tracking-widest uppercase border border-zinc-700 text-zinc-500 px-2 py-1 whitespace-nowrap">
                   Coming Soon
                 </span>
@@ -109,16 +103,11 @@ function QuickLinkBody({
     <>
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm font-bold text-white">{title}</p>
-        <span
-          aria-hidden
-          className="text-zinc-600 group-hover:text-white transition-colors"
-        >
+        <span aria-hidden className="text-zinc-600 group-hover:text-white transition-colors">
           {external ? "↗" : "→"}
         </span>
       </div>
-      <p className="mt-2 text-xs text-zinc-500 leading-relaxed">
-        {description}
-      </p>
+      <p className="mt-2 text-xs text-zinc-500 leading-relaxed">{description}</p>
     </>
   );
 }

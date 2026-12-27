@@ -35,10 +35,7 @@ export default function ConfirmPage() {
         }
         const data = await res.json().catch(() => null);
         setState("error");
-        setMessage(
-          data?.error?.message ??
-            "This confirmation link is invalid or has expired."
-        );
+        setMessage(data?.error?.message ?? "This confirmation link is invalid or has expired.");
       } catch {
         setState("error");
         setMessage("Something went wrong. Please try again.");
@@ -52,19 +49,14 @@ export default function ConfirmPage() {
     <main className="min-h-screen flex items-center justify-center px-6">
       <div className="max-w-md w-full border border-zinc-800 p-12 text-center">
         {state === "loading" && (
-          <p className="text-sm tracking-widest uppercase text-zinc-500">
-            Confirming…
-          </p>
+          <p className="text-sm tracking-widest uppercase text-zinc-500">Confirming…</p>
         )}
 
         {state === "success" && (
           <>
-            <h1 className="text-2xl font-bold text-white mb-3">
-              Membership Confirmed
-            </h1>
+            <h1 className="text-2xl font-bold text-white mb-3">Membership Confirmed</h1>
             <p className="text-sm text-zinc-500 mb-8">
-              Your PUPR affiliation is verified and your membership is active.
-              Welcome to VESPER P4.
+              Your PUPR affiliation is verified and your membership is active. Welcome to VESPER P4.
             </p>
             <a
               href="/signin"
@@ -77,9 +69,7 @@ export default function ConfirmPage() {
 
         {state === "error" && (
           <>
-            <h1 className="text-2xl font-bold text-white mb-3">
-              Confirmation Failed
-            </h1>
+            <h1 className="text-2xl font-bold text-white mb-3">Confirmation Failed</h1>
             <p className="text-sm text-zinc-500 mb-8">{message}</p>
             <a
               href="/signup"

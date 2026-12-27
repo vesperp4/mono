@@ -11,8 +11,8 @@ export default function Home() {
         </p>
         <h1 className="mt-4 text-3xl font-bold tracking-tight">Member Portal</h1>
         <p className="mt-4 text-sm text-zinc-400 leading-relaxed">
-          Sign in to your account, or apply to join the chapter. Membership is open to
-          PUPR students, faculty, and mentors.
+          Sign in to your account, or apply to join the chapter. Membership is open to PUPR
+          students, faculty, and mentors.
         </p>
 
         <div className="mt-10 flex flex-col gap-px">

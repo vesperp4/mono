@@ -42,12 +42,7 @@ export default function StarFounderCard({
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="w-full h-full relative"
         >
-          <Image
-            src={image}
-            alt={`${name}, ${star}`}
-            fill
-            className="object-cover"
-          />
+          <Image src={image} alt={`${name}, ${star}`} fill className="object-cover" />
         </motion.div>
 
         {/* Accent line bottom */}
@@ -62,10 +57,7 @@ export default function StarFounderCard({
       {/* Text info */}
       <div>
         <div className="flex items-center gap-3 mb-3">
-          <div
-            className="w-2 h-2 rounded-full"
-            style={{ backgroundColor: accentColor }}
-          />
+          <div className="w-2 h-2 rounded-full" style={{ backgroundColor: accentColor }} />
           <span
             className="text-xs font-semibold tracking-widest uppercase"
             style={{ color: accentColor }}
@@ -91,9 +83,7 @@ export default function StarFounderCard({
           )}
         </AnimatePresence>
 
-        {!hovered && (
-          <div className="h-px bg-zinc-100 w-full" />
-        )}
+        {!hovered && <div className="h-px bg-zinc-100 w-full" />}
       </div>
     </motion.div>
   );

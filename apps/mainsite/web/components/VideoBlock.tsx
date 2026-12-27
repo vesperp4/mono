@@ -27,9 +27,7 @@ export default function VideoBlock({
       transition={{ duration: 1, delay, ease: [0.22, 1, 0.36, 1] }}
       className={`relative overflow-hidden ${className}`}
     >
-      {overlay && (
-        <div className="absolute inset-0 bg-black/30 z-10 pointer-events-none" />
-      )}
+      {overlay && <div className="absolute inset-0 bg-black/30 z-10 pointer-events-none" />}
       <video
         src={src}
         autoPlay

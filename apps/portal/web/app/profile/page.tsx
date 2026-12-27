@@ -16,9 +16,7 @@ export default function ProfilePage() {
   if (loading || !member) {
     return (
       <main className="min-h-screen flex items-center justify-center px-6">
-        <p className="text-sm tracking-widest uppercase text-zinc-500">
-          Loading…
-        </p>
+        <p className="text-sm tracking-widest uppercase text-zinc-500">Loading…</p>
       </main>
     );
   }

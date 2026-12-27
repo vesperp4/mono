@@ -49,10 +49,7 @@ export function buildPayload(message: SlackMessage): unknown {
       type: "header",
       text: {
         type: "plain_text",
-        text: clamp(
-          `${SEVERITY_EMOJI[message.severity]} ${message.title}`,
-          150,
-        ),
+        text: clamp(`${SEVERITY_EMOJI[message.severity]} ${message.title}`, 150),
         emoji: true,
       },
     },
@@ -112,10 +109,7 @@ export function buildPayload(message: SlackMessage): unknown {
   };
 }
 
-export async function postToSlack(
-  webhookUrl: string,
-  message: SlackMessage,
-): Promise<void> {
+export async function postToSlack(webhookUrl: string, message: SlackMessage): Promise<void> {
   const response = await fetch(webhookUrl, {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -125,8 +119,6 @@ export async function postToSlack(
   if (!response.ok) {
     // Slack returns the reason as plain text ("invalid_payload", "no_service"),
     // never JSON, so surface the body verbatim in the Worker log.
-    throw new Error(
-      `Slack webhook returned ${response.status}: ${await response.text()}`,
-    );
+    throw new Error(`Slack webhook returned ${response.status}: ${await response.text()}`);
   }
 }

@@ -14,8 +14,7 @@ export const DEPARTMENTS = [
   { value: "industrial", label: "Departamento de Ingeniería Industrial" },
   {
     value: "electrica",
-    label:
-      "Departamento de Ingeniería Eléctrica, de Computadoras y Ciencias de la Computación",
+    label: "Departamento de Ingeniería Eléctrica, de Computadoras y Ciencias de la Computación",
   },
   { value: "mecanica", label: "Departamento de Ingeniería Mecánica" },
 ] as const;

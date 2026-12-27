@@ -48,9 +48,7 @@ export async function groq<T>(query: string): Promise<T | null> {
     cache.set(query, { fetchedAt: Date.now(), result: body.result });
     return body.result;
   } catch (err) {
-    console.error(
-      `Sanity query failed: ${err instanceof Error ? err.message : String(err)}`,
-    );
+    console.error(`Sanity query failed: ${err instanceof Error ? err.message : String(err)}`);
     return stale<T>(cached);
   }
 }
