@@ -17,6 +17,8 @@ on:
       - "apps/portal/api/Cargo.lock"
       - "apps/portal/api/deny.toml"
       - "apps/portal/api/Dockerfile"
+      - "apps/portal/api/.trivyignore"
+      - "scripts/ci/track-advisories.sh"
       - ".github/workflows/portal-api-security.yaml"
 
 concurrency:
@@ -32,7 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      issues: write # open/update the tracking issue on failure
+      issues: write # open, update and close the tracking issue
     defaults:
       run:
         working-directory: apps/portal/api
@@ -49,35 +51,35 @@ jobs:
       - name: Check RustSec advisories
         # Accepted advisories are listed (with justifications) in the
         # [advisories.ignore] section of apps/portal/api/deny.toml.
-        run: cargo deny check advisories
+        run: |
+          cargo deny --format json check advisories 2>deny.log || true
+          grep '^{' deny.log >deny.json || true
 
-      - name: Open or update tracking issue
-        if: failure()
-        working-directory: .
+          if ! jq -se 'any(.type == "summary")' deny.json >/dev/null 2>&1; then
+            echo "::error::cargo deny did not finish; advisory status is unknown"
+            head -c 4000 deny.log
+            exit 1
+          fi
+
+          findings='select(.type == "diagnostic" and .fields.severity == "error") | .fields'
+          jq -r "$findings"' | .advisory.id // "\(.code):\(.labels[0].span | split(" ")[0:2] | join("@"))"' deny.json >ids.txt
+          jq -r "$findings"' | "- \(.message) (\(.advisory.id // .code)): \(.labels[0].span | split(" ")[0:2] | join(" "))"' deny.json | sort -u >summary.md
+          cat summary.md
+
+      - name: Track advisories
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          title="portal-api: RustSec advisory check failing"
-          body="The scheduled security scan found one or more RustSec advisories affecting \`apps/portal/api\`.
-
-          Failing run: $RUN_URL
-
-          Triage options:
-          - Upgrade the affected dependency (\`cargo update -p <crate>\` for lockfile-only fixes, or wait for the Dependabot security PR).
-          - If no fix exists and our usage is not affected, add a documented \`ignore\` entry to \`apps/portal/api/deny.toml\`."
-          number=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
-          if [ -n "$number" ]; then
-            gh issue comment "$number" --body "$body"
-          else
-            gh issue create --title "$title" --body "$body"
-          fi
+          ../../../scripts/ci/track-advisories.sh "portal-api: RustSec advisory check failing" ids.txt summary.md
 
   image-scan:
     name: Container image scan (Trivy)
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      issues: write # open, update and close the tracking issue
       security-events: write # upload Trivy findings to the Security tab
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -92,7 +94,8 @@ jobs:
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           trivyignores: apps/portal/api/.trivyignore
-          exit-code: "1"
+          # Findings are counted from the SARIF below; a scanner crash still fails.
+          exit-code: "0"
           limit-severities-for-sarif: true
           format: sarif
           output: trivy-portal-api.sarif
@@ -103,3 +106,14 @@ jobs:
         with:
           sarif_file: trivy-portal-api.sarif
           category: trivy-portal-api
+
+      - name: Track image CVEs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          jq -r '.runs[0].results[]?.ruleId' trivy-portal-api.sarif >ids.txt
+          jq -r '.runs[0].results[]? | "- \(.message.text | split("\n") | join(", "))"' trivy-portal-api.sarif | sort -u >summary.md
+          cat summary.md
+          scripts/ci/track-advisories.sh "portal-api: container image CVEs" ids.txt summary.md

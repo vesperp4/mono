@@ -1,0 +1,118 @@
+name: Security Fix PR
+
+# Opens or refreshes one PR per ecosystem when a vulnerable package has a fix
+# inside its allowed range. Dependabot cannot do this for most transitive npm
+# packages. Fixes that need a major bump or an override stay manual.
+on:
+  schedule:
+    - cron: "15 6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: security-fix
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 10.33.0
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+
+      - name: Update vulnerable packages in the lockfile
+        id: fix
+        run: |
+          pnpm audit --prod --json >"$RUNNER_TEMP/audit.json" 2>"$RUNNER_TEMP/audit.err" || true
+          jq -e 'has("advisories")' "$RUNNER_TEMP/audit.json" >/dev/null || { cat "$RUNNER_TEMP/audit.err"; exit 1; }
+          # Every package on the path, not only the vulnerable one: a parent often
+          # pins the old version and has to move first.
+          mapfile -t names < <(jq -r '.advisories[].findings[].paths[] | split(">")[1:][]' "$RUNNER_TEMP/audit.json" | sort -u)
+          [ "${#names[@]}" -gt 0 ] || exit 0
+          pnpm update --recursive --depth Infinity --lockfile-only --ignore-scripts --no-save "${names[@]}"
+          git diff --quiet || echo "changed=true" >>"$GITHUB_OUTPUT"
+
+      - name: Mint app token
+        id: app-token
+        if: steps.fix.outputs.changed == 'true'
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          app-id: ${{ secrets.INFRA_APP_ID }}
+          private-key: ${{ secrets.INFRA_APP_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Open or refresh the PR
+        if: steps.fix.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          branch: security-fix/npm
+          add-paths: pnpm-lock.yaml
+          commit-message: "build: update vulnerable npm packages"
+          title: "build: update vulnerable npm packages"
+          body: |
+            Lockfile-only update of the packages the npm audit reports. Anything it could not fix stays listed in the audit issue.
+
+  portal-api:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/portal/api
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install pinned Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: taiki-e/install-action@4cef1412cce204788f482e778a0b9187f9626a29 # v2.87.21
+        with:
+          tool: cargo-deny
+
+      - name: Update vulnerable crates in the lockfile
+        id: fix
+        run: |
+          cargo deny --format json check advisories 2>"$RUNNER_TEMP/deny.log" || true
+          grep '^{' "$RUNNER_TEMP/deny.log" >"$RUNNER_TEMP/deny.json" || true
+          jq -se 'any(.type == "summary")' "$RUNNER_TEMP/deny.json" >/dev/null || { cat "$RUNNER_TEMP/deny.log"; exit 1; }
+          mapfile -t specs < <(jq -r 'select(.type == "diagnostic" and .fields.severity == "error") | .fields.labels[0].span | split(" ")[0:2] | join("@")' "$RUNNER_TEMP/deny.json" | sort -u)
+          [ "${#specs[@]}" -gt 0 ] || exit 0
+          args=()
+          for spec in "${specs[@]}"; do args+=(-p "$spec"); done
+          cargo update --recursive "${args[@]}"
+          git diff --quiet || echo "changed=true" >>"$GITHUB_OUTPUT"
+
+      - name: Mint app token
+        id: app-token
+        if: steps.fix.outputs.changed == 'true'
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          app-id: ${{ secrets.INFRA_APP_ID }}
+          private-key: ${{ secrets.INFRA_APP_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Open or refresh the PR
+        if: steps.fix.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          branch: security-fix/portal-api
+          add-paths: apps/portal/api/Cargo.lock
+          commit-message: "fix(portal-api): update vulnerable crates"
+          title: "fix(portal-api): update vulnerable crates"
+          body: |
+            Lockfile-only update of the crates cargo-deny reports. Anything it could not fix stays listed in the RustSec issue.

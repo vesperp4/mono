@@ -4,7 +4,7 @@ updates:
     directory: "/"
     target-branch: "main"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     groups:
       dependencies:
         patterns:
@@ -24,7 +24,7 @@ updates:
     directory: "/"
     target-branch: "main"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     groups:
       actions:
         patterns:
@@ -34,7 +34,7 @@ updates:
     directory: "/apps/portal/api"
     target-branch: "main"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     groups:
       cargo:
         patterns:
@@ -57,3 +57,22 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "tower-http"
         update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: "docker"
+    directories:
+      - "/apps/portal/api"
+      - "/apps/tv/engine"
+      - "/apps/tv/packager"
+      - "/.devcontainer"
+    target-branch: "main"
+    schedule:
+      interval: "weekly"
+    groups:
+      docker:
+        patterns:
+          - "*"
+    ignore:
+      # Toolchain and OS lines move together with rust-toolchain.toml, the CI
+      # Node version and the matching runtime image. Digest updates still flow.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
