@@ -42,8 +42,8 @@ Boundaries that must hold:
 - `alerts-relay` has no task: `pnpm turbo lint typecheck test --filter=alerts-relay`. The
   studios only have `typecheck` and `build`.
 - Every local gate, before pushing: `mise run check`
-- Format only the files you touched: `pnpm exec prettier --write <files>`. `mise run format`
-  and `format-check` currently match no package, so a green result proves nothing.
+- Format: `mise run format`. CI fails on unformatted TypeScript, JavaScript or CSS under
+  `apps/`, `packages/` and `scripts/`.
 - Postgres for the API and its integration tests: `mise run db-up` (needs Docker)
 
 Non-interactive shells do not activate mise. Put the shims on `PATH` first:
