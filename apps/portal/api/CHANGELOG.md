@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.3](https://github.com/vesperp4/mono/compare/portal-api-v0.9.2...portal-api-v0.9.3) (2026-12-27)
+
+
+### Bug Fixes
+
+* **portal-api:** clear RustSec advisories and move the image to debian13 ([#347](https://github.com/vesperp4/mono/issues/347)) ([f4a2222](https://github.com/vesperp4/mono/commit/f4a222211e000d8a552a7aa71c2ef9b17d545b9f))
+
 ## [0.9.2](https://github.com/vesperp4/mono/compare/portal-api-v0.9.1...portal-api-v0.9.2) (2026-09-17)
 
 

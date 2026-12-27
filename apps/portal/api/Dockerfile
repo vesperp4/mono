@@ -1,11 +1,9 @@
 # syntax=docker/dockerfile:1
 
-# Pin the builder to Debian bookworm so the binary links against the same glibc
-# (2.36) as the distroless cc-debian12 runtime below. The unpinned `-slim` tag
-# now resolves to Debian trixie (glibc >= 2.38), and the native deps
-# (aws-lc-sys/ring, pulled in by the Azure SDK) reference 2.38 symbols — which
-# the bookworm runtime lacks ("GLIBC_2.38 not found"), so the binary won't start.
-FROM rust:1.94-slim-bookworm AS builder
+# Keep the builder and runtime on the same Debian release: a builder with a newer
+# glibc than the distroless runtime produces a binary that won't start
+# ("GLIBC_x.yz not found").
+FROM rust:1.94-slim-trixie AS builder
 WORKDIR /app
 
 COPY Cargo.toml Cargo.lock ./
@@ -19,7 +17,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
     cargo build --release --locked --bin portal-api \
     && cp /app/target/release/portal-api /usr/local/bin/portal-api
 
-FROM gcr.io/distroless/cc-debian12:nonroot AS runtime
+FROM gcr.io/distroless/cc-debian13:nonroot AS runtime
 COPY --from=builder /usr/local/bin/portal-api /usr/local/bin/portal-api
 EXPOSE 8080
 ENTRYPOINT ["/usr/local/bin/portal-api"]

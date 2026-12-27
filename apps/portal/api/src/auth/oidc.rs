@@ -24,10 +24,10 @@ use std::collections::HashMap;
 
 use anyhow::Context;
 use base64::Engine;
-use chrono::{Duration, Utc};
 use jsonwebtoken::{Algorithm, DecodingKey, Validation};
 use serde::Deserialize;
 use sqlx::PgPool;
+use time::{Duration, OffsetDateTime};
 use tokio::sync::RwLock;
 
 use crate::members::validate::validate_institutional_email;
@@ -239,7 +239,7 @@ impl OidcConfig {
             &self.issuer(),
             &self.tenant_id,
             &nonce_hash,
-            Utc::now().timestamp(),
+            OffsetDateTime::now_utc().unix_timestamp(),
         )
         .map_err(|reason| anyhow::anyhow!("ID-token claim validation failed: {reason}"))
     }
@@ -364,7 +364,7 @@ pub async fn store_auth_request(
 ) -> Result<(), sqlx::Error> {
     let state_hash = hash_token(state);
     let nonce_hash = hash_token(nonce);
-    let expires_at = Utc::now() + Duration::minutes(AUTH_REQUEST_TTL_MINUTES);
+    let expires_at = OffsetDateTime::now_utc() + Duration::minutes(AUTH_REQUEST_TTL_MINUTES);
 
     sqlx::query(
         "INSERT INTO oidc_auth_requests (state_hash, nonce_hash, pkce_verifier, expires_at)

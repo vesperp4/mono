@@ -1,5 +1,5 @@
 {
-  "apps/portal/api": "0.9.2",
+  "apps/portal/api": "0.9.3",
   "apps/mainsite/web": "0.7.0",
   "apps/portal/web": "0.5.0",
   "apps/tv/web": "0.4.1",
