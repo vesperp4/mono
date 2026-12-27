@@ -27,16 +27,23 @@ Boundaries that must hold:
   Postgres never stores editorial content.
 - Cloud resources (Bicep) live in the separate `vesperp4/infra` repo, not here. This repo
   bumps image tags there through `.github/workflows/_update-infra.yaml`.
+- Sign-in never creates members or changes their status, and responses never reveal whether an
+  address is registered. See `apps/portal/api/src/auth/mod.rs`.
+- This repo is public. No member data, real email addresses or internal details in code,
+  fixtures, commits or PRs.
 
 ## Commands
 
-`mise` is the front door: `mise tasks` lists everything. Each task mirrors a CI check.
+`mise` is the front door: `mise tasks` lists everything.
 
 - Setup: `mise install && mise run setup`
 - Gate for one app: `mise run check-mainsite-web`, `check-portal-web`, `check-tv-web`,
   `check-tv-engine`, `check-portal-api`
-- Everything CI runs: `mise run check`
-- Format: `mise run format`
+- `alerts-relay` has no task: `pnpm turbo lint typecheck test --filter=alerts-relay`. The
+  studios only have `typecheck` and `build`.
+- Every local gate, before pushing: `mise run check`
+- Format only the files you touched: `pnpm exec prettier --write <files>`. `mise run format`
+  and `format-check` currently match no package, so a green result proves nothing.
 - Postgres for the API and its integration tests: `mise run db-up` (needs Docker)
 
 Non-interactive shells do not activate mise. Put the shims on `PATH` first:
@@ -48,7 +55,8 @@ Non-interactive shells do not activate mise. Put the shims on `PATH` first:
 - `mainsite-web` enforces 95% line and 82% branch coverage. A new component or helper needs a
   test in `test/` in the same change; the failure shows up as a coverage error, not a missing
   test.
-- `portal-api` passes `cargo fmt`, `cargo clippy -D warnings` and `cargo deny`.
+- `portal-api` passes `cargo fmt`, `cargo clippy -D warnings`, `cargo deny` and its tests.
+- If you could not run a gate, say so in the PR instead of ticking the box.
 - Docs are updated when behavior changes.
 
 ## Commits and pull requests
@@ -56,18 +64,25 @@ Non-interactive shells do not activate mise. Put the shims on `PATH` first:
 - Never push to `main`. Branch off `main` (`feat/`, `fix/`, `chore/`, `docs/`), open a PR,
   fill in the PR template. Maintainers squash merge; agents do not merge.
 - Conventional Commits are enforced by the commit-msg hook and the PR title check. The PR
-  title becomes the squash commit, which release-please reads to version each app, so scope
-  it to the component: `fix(portal-api): ...`, `feat(mainsite): ...`.
+  title becomes the squash commit. Scope it to the component: `fix(portal-api): ...`,
+  `feat(mainsite): ...`.
+- release-please picks the app from the changed paths, not the scope, and the version bump from
+  the type. Keep a PR to one app, and use `fix` or `feat` for anything that must ship: `chore`,
+  `build` and `ci` do not open a release.
 - Do not edit `CHANGELOG.md` files or package versions by hand. release-please owns them.
-- Merging to `main` deploys the web app whose path changed. `portal-api` ships from a
-  release tag, and production needs a reviewer's approval.
+- Merging to `main` deploys the web app whose path changed. A change only to the root lockfile
+  or `packages/` deploys nothing. `portal-api`, `tv-engine` and `tv-packager` ship from release
+  tags, and `portal-api` production needs a reviewer's approval.
 
 ## Dependencies and security
 
 - pnpm only. Advisories are fixed in this order: upgrade, remove the dependency, replace it,
   and only then ignore. `cargo deny` runs with zero ignores.
 - Overrides in the root `package.json` are bounded floors (`^x.y.z` within the affected
-  major), never open-ended.
+  major), never open-ended. A few older entries use `>=`; do not copy them.
+- `security-fix.yaml` opens lockfile-only fix PRs from `security-fix/*` branches. Check for one
+  before fixing an advisory by hand. Each daily scan keeps one tracking issue, and a scan can be
+  green while that issue is open.
 - Never commit secrets or `.env` files. Document new variables in the app's `.env.example`.
 
 ## Traps
@@ -78,6 +93,8 @@ Non-interactive shells do not activate mise. Put the shims on `PATH` first:
   before using an API you remember.
 - `portal-api` integration tests and `mise run check-portal-api` fail without Postgres on
   `localhost:5432`.
+- Never edit a migration that is already on `main`. The API runs them at startup and sqlx
+  refuses a changed checksum. Add a new numbered file in `apps/portal/api/migrations/`.
 
 ## Where to read more
 
@@ -85,5 +102,6 @@ Non-interactive shells do not activate mise. Put the shims on `PATH` first:
 - `docs/cicd-pipeline.md`: workflows, deploys, releases
 - `docs/entra-identity.md`: sign-in and Azure identity
 - `docs/tv-architecture.md`: the streaming stack
+- `docs/alerting.md`: what alerts, where, and why
 - `docs/maintaining.md`: running the repo, plus more traps from real incidents
 - `docs/glossary.md`: terms
