@@ -11,12 +11,9 @@ export default function SessionError({ onRetry }: { onRetry: () => void }) {
         <p className="text-[10px] font-semibold tracking-[0.3em] uppercase text-zinc-500">
           Connection Problem
         </p>
-        <h1 className="mt-4 text-xl font-bold tracking-tight">
-          We couldn’t reach the server.
-        </h1>
+        <h1 className="mt-4 text-xl font-bold tracking-tight">We couldn’t reach the server.</h1>
         <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
-          Your session is still valid — this is a temporary hiccup. Please try
-          again.
+          Your session is still valid — this is a temporary hiccup. Please try again.
         </p>
         <button
           type="button"

@@ -108,7 +108,7 @@ mise run build         # production build
 mise run format        # auto-format (Prettier)
 
 # quality gates (each mirrors a GitHub Actions check)
-mise run format-check  # pnpm turbo format-check
+mise run format-check  # pnpm format-check
 mise run audit         # pnpm audit --prod
 mise run check-mainsite-web # lint, typecheck, test, build (mainsite-web)
 mise run check-portal-web   # lint, typecheck, test, build (portal-web)

@@ -34,9 +34,7 @@ describe("buildPayload", () => {
   });
 
   it("colours the attachment by severity", () => {
-    expect(attachment({ severity: "critical", title: "x" }).color).toBe(
-      "#d7263d",
-    );
+    expect(attachment({ severity: "critical", title: "x" }).color).toBe("#d7263d");
     expect(attachment({ severity: "good", title: "x" }).color).toBe("#2eb886");
   });
 
@@ -52,9 +50,7 @@ describe("buildPayload", () => {
       fields,
     }).blocks.filter((block) => block.fields !== undefined);
 
-    expect(sections.map((section) => section.fields?.length)).toEqual([
-      10, 10, 3,
-    ]);
+    expect(sections.map((section) => section.fields?.length)).toEqual([10, 10, 3]);
   });
 
   it("separates label and value with an escape, not a real newline", () => {

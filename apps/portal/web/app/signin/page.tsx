@@ -65,9 +65,8 @@ function OidcErrorNotice() {
   if (!searchParams.get("error")) return null;
   return (
     <p className="mt-6 text-xs text-red-400 tracking-wide leading-relaxed">
-      We couldn&apos;t sign you in with that Microsoft account. Make sure you
-      used your PUPR account (@students.pupr.edu / @pupr.edu), or use an email
-      sign-in link below.
+      We couldn&apos;t sign you in with that Microsoft account. Make sure you used your PUPR account
+      (@students.pupr.edu / @pupr.edu), or use an email sign-in link below.
     </p>
   );
 }
@@ -101,8 +100,8 @@ function MagicLinkForm() {
       <div className="border border-zinc-800 p-8">
         <h2 className="text-sm font-bold text-white mb-2">Check Your Email</h2>
         <p className="text-sm text-zinc-500">
-          If that address belongs to an active member, a sign-in link is on its
-          way. It expires in about 15 minutes.
+          If that address belongs to an active member, a sign-in link is on its way. It expires in
+          about 15 minutes.
         </p>
       </div>
     );

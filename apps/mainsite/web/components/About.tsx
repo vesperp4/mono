@@ -12,10 +12,16 @@ export default function About() {
   return (
     <section id="about" className="relative overflow-hidden bg-white py-32 md:py-48">
       {/* Decorative background layer */}
-      <div className="pointer-events-none absolute right-[-100px] top-[8%] z-0 w-[620px] rotate-[25deg] opacity-[0.06]" aria-hidden="true">
+      <div
+        className="pointer-events-none absolute right-[-100px] top-[8%] z-0 w-[620px] rotate-[25deg] opacity-[0.06]"
+        aria-hidden="true"
+      >
         <Image src="/stars.png" alt="" width={620} height={620} className="w-full h-auto" />
       </div>
-      <div className="pointer-events-none absolute left-[-80px] bottom-[4%] z-0 w-[380px] -rotate-[15deg] opacity-[0.05]" aria-hidden="true">
+      <div
+        className="pointer-events-none absolute left-[-80px] bottom-[4%] z-0 w-[380px] -rotate-[15deg] opacity-[0.05]"
+        aria-hidden="true"
+      >
         <Image src="/cyber.png" alt="" width={380} height={380} className="w-full h-auto" />
       </div>
 
@@ -34,7 +40,8 @@ export default function About() {
               transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="text-xl md:text-2xl lg:text-3xl font-light text-zinc-900 leading-relaxed tracking-tight"
             >
-              VESPER P4 exists to give ECECS and PUPR students a unified space across cybersecurity, artificial intelligence, engineering, and national security.
+              VESPER P4 exists to give ECECS and PUPR students a unified space across cybersecurity,
+              artificial intelligence, engineering, and national security.
             </motion.p>
 
             <motion.div
@@ -50,7 +57,9 @@ export default function About() {
               transition={{ duration: 0.8, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="text-base md:text-lg text-zinc-500 leading-relaxed max-w-2xl"
             >
-              The association fills the gap left by having only domain-specific clubs and creates a broader technical community for collaboration, applied learning, career development, and interdisciplinary thinking.
+              The association fills the gap left by having only domain-specific clubs and creates a
+              broader technical community for collaboration, applied learning, career development,
+              and interdisciplinary thinking.
             </motion.p>
 
             <motion.div
@@ -67,7 +76,7 @@ export default function About() {
                   >
                     {tag}
                   </span>
-                )
+                ),
               )}
             </motion.div>
           </div>

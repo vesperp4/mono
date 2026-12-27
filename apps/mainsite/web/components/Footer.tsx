@@ -73,7 +73,7 @@ function LinkColumn({
             >
               {link.label}
             </Link>
-          )
+          ),
         )}
       </nav>
     </div>
@@ -101,7 +101,11 @@ export default function Footer() {
       const newStretches: number[] = [];
       LETTERS.forEach((_, i) => {
         const el = letterRefs.current[i];
-        if (!el) { newWeights.push(400); newStretches.push(100); return; }
+        if (!el) {
+          newWeights.push(400);
+          newStretches.push(100);
+          return;
+        }
         const rect = el.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
@@ -126,7 +130,6 @@ export default function Footer() {
       <div className="bg-white text-zinc-900">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-20">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-8">
-
             {/* Column 1 — Brand */}
             <div className="flex flex-col gap-5">
               {/* Logo + wordmark */}
@@ -141,7 +144,8 @@ export default function Footer() {
 
               {/* Description */}
               <p className="text-sm text-gray-500 leading-relaxed max-w-xs">
-                The Vesper Association bridging cybersecurity, AI, national security, and engineering at PUPR&apos;s ECECS Department.
+                The Vesper Association bridging cybersecurity, AI, national security, and
+                engineering at PUPR&apos;s ECECS Department.
               </p>
 
               {/* Tagline */}
@@ -199,7 +203,6 @@ export default function Footer() {
 
               <OrganizationDetails />
             </div>
-
           </div>
         </div>
       </div>
@@ -211,13 +214,22 @@ export default function Footer() {
         onMouseLeave={handleMouseLeave}
       >
         {/* Decorative background layer */}
-        <div className="pointer-events-none absolute right-[-80px] top-[-40px] z-0 w-[650px] rotate-[20deg] opacity-[0.06]" aria-hidden="true">
+        <div
+          className="pointer-events-none absolute right-[-80px] top-[-40px] z-0 w-[650px] rotate-[20deg] opacity-[0.06]"
+          aria-hidden="true"
+        >
           <Image src="/stars.png" alt="" width={650} height={650} className="w-full h-auto" />
         </div>
-        <div className="pointer-events-none absolute left-[-60px] bottom-[-30px] z-0 w-[450px] -rotate-[30deg] opacity-[0.07]" aria-hidden="true">
+        <div
+          className="pointer-events-none absolute left-[-60px] bottom-[-30px] z-0 w-[450px] -rotate-[30deg] opacity-[0.07]"
+          aria-hidden="true"
+        >
           <Image src="/engi.png" alt="" width={450} height={450} className="w-full h-auto" />
         </div>
-        <div className="pointer-events-none absolute right-[25%] bottom-[10%] z-0 w-[400px] rotate-[55deg] opacity-[0.05]" aria-hidden="true">
+        <div
+          className="pointer-events-none absolute right-[25%] bottom-[10%] z-0 w-[400px] rotate-[55deg] opacity-[0.05]"
+          aria-hidden="true"
+        >
           <Image src="/stars.png" alt="" width={400} height={400} className="w-full h-auto" />
         </div>
 
@@ -252,10 +264,9 @@ export default function Footer() {
                 >
                   {letter}
                 </span>
-              )
+              ),
             )}
           </div>
-
         </div>
       </div>
     </footer>

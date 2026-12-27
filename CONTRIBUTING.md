@@ -289,7 +289,7 @@ failures before pushing.
 | ------------- | ------------------------------------------- |
 | Lint          | `pnpm turbo lint`                           |
 | Typecheck     | `pnpm turbo typecheck`                      |
-| Format Check  | `pnpm turbo format-check`                   |
+| Format Check  | `pnpm format-check`                         |
 | Build         | `pnpm turbo build`                          |
 | Dependency audit | `pnpm audit --prod`                      |
 | Commit messages | `cz check` validates all commit messages in the PR |

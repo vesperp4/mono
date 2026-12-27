@@ -6,8 +6,8 @@
     "dev": "turbo dev",
     "typecheck": "turbo typecheck",
     "lint": "turbo lint",
-    "format": "turbo format --continue",
-    "format-check": "turbo format-check"
+    "format": "prettier --write \"{apps,packages,scripts}/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs,css}\"",
+    "format-check": "prettier --check \"{apps,packages,scripts}/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs,css}\""
   },
   "devDependencies": {
     "prettier": "^3.9.9",

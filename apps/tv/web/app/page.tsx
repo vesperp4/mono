@@ -5,8 +5,7 @@ import { getOnAirSlot } from "@/lib/schedule";
 // The channel HLS URL is served by tv-engine (Eyevinn Channel Engine) behind
 // the Cloudflare-proxied hostname. Set at build time via SWA/CI env.
 const CHANNEL_HLS_URL =
-  process.env.NEXT_PUBLIC_CHANNEL_HLS_URL ??
-  "http://localhost:8000/channels/vesperp4/master.m3u8";
+  process.env.NEXT_PUBLIC_CHANNEL_HLS_URL ?? "http://localhost:8000/channels/vesperp4/master.m3u8";
 
 export const revalidate = 60;
 
@@ -25,9 +24,7 @@ export default async function WatchPage() {
       <Player src={CHANNEL_HLS_URL} />
 
       <section aria-label="Now playing">
-        <h2 className="text-sm uppercase tracking-wide text-neutral-400">
-          Now playing
-        </h2>
+        <h2 className="text-sm uppercase tracking-wide text-neutral-400">Now playing</h2>
         <p className="text-lg">{onAir?.title ?? "Off-schedule programming"}</p>
       </section>
     </main>

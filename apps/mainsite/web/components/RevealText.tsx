@@ -9,11 +9,7 @@ interface RevealTextProps {
   delay?: number;
 }
 
-export default function RevealText({
-  children,
-  className = "",
-  delay = 0,
-}: RevealTextProps) {
+export default function RevealText({ children, className = "", delay = 0 }: RevealTextProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-10% 0px" });
 

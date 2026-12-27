@@ -52,16 +52,12 @@ export default function AuthPage() {
     <main className="min-h-screen flex items-center justify-center px-6">
       <div className="max-w-md w-full border border-zinc-800 p-12 text-center">
         {state === "loading" && (
-          <p className="text-sm tracking-widest uppercase text-zinc-500">
-            Signing you in…
-          </p>
+          <p className="text-sm tracking-widest uppercase text-zinc-500">Signing you in…</p>
         )}
 
         {state === "error" && (
           <>
-            <h1 className="text-2xl font-bold text-white mb-3">
-              Sign-In Failed
-            </h1>
+            <h1 className="text-2xl font-bold text-white mb-3">Sign-In Failed</h1>
             <p className="text-sm text-zinc-500 mb-8">
               This sign-in link is invalid or has expired.
             </p>

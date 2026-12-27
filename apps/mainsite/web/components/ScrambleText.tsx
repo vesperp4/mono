@@ -38,7 +38,7 @@ export default function ScrambleText({ text, className = "" }: ScrambleTextProps
             if (elapsed >= i * stagger) return char;
             return CHARS[Math.floor(Math.random() * CHARS.length)];
           })
-          .join("")
+          .join(""),
       );
 
       if (elapsed < TOTAL_MS) {

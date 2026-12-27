@@ -149,12 +149,10 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       refresh,
       signOut,
     }),
-    [state, refresh, signOut]
+    [state, refresh, signOut],
   );
 
-  return (
-    <SessionContext.Provider value={value}>{children}</SessionContext.Provider>
-  );
+  return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }
 
 export function useSession(): SessionContextValue {

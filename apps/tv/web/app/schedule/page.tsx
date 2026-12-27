@@ -30,18 +30,13 @@ export default async function SchedulePage() {
         <ol className="flex flex-col divide-y divide-neutral-800">
           {slots.map((slot) => (
             <li key={slot._id} className="flex gap-4 py-3">
-              <time
-                dateTime={slot.start}
-                className="w-40 shrink-0 text-sm text-neutral-400"
-              >
+              <time dateTime={slot.start} className="w-40 shrink-0 text-sm text-neutral-400">
                 {formatter.format(new Date(slot.start))}
               </time>
               <div>
                 <p className="font-medium">{slot.title}</p>
                 {slot.live && (
-                  <span className="text-xs font-semibold uppercase text-red-400">
-                    Live
-                  </span>
+                  <span className="text-xs font-semibold uppercase text-red-400">Live</span>
                 )}
               </div>
             </li>

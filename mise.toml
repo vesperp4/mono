@@ -80,7 +80,7 @@ run = "pnpm turbo build"
 
 [tasks.format]
 description = "Auto-format the codebase (Prettier)"
-run = "pnpm turbo format --continue"
+run = "pnpm format"
 
 [tasks.test]
 description = "Run every JS test suite"
@@ -100,7 +100,7 @@ run = "docker rm -f vesperp4-pg"
 
 [tasks.format-check]
 description = "Check formatting without writing (mirrors ci.yml)"
-run = "pnpm turbo format-check"
+run = "pnpm format-check"
 
 [tasks.audit]
 description = "Audit production dependencies for CVEs (mirrors npm-audit.yaml, the scheduled scan; kept in `check` as a pre-push heads-up, not a CI gate)"

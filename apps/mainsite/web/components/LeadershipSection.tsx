@@ -13,13 +13,28 @@ export default function LeadershipSection() {
   return (
     <section id="leadership" className="relative overflow-hidden bg-white py-32 md:py-48">
       {/* Decorative background layer */}
-      <div className="pointer-events-none absolute right-[-80px] top-[6%] z-0 w-[420px] rotate-[35deg] opacity-[0.06]" aria-hidden="true">
-        <Image src="/nationalaFFairs.png" alt="" width={420} height={420} className="w-full h-auto" />
+      <div
+        className="pointer-events-none absolute right-[-80px] top-[6%] z-0 w-[420px] rotate-[35deg] opacity-[0.06]"
+        aria-hidden="true"
+      >
+        <Image
+          src="/nationalaFFairs.png"
+          alt=""
+          width={420}
+          height={420}
+          className="w-full h-auto"
+        />
       </div>
-      <div className="pointer-events-none absolute left-[-100px] bottom-[8%] z-0 w-[560px] -rotate-[22deg] opacity-[0.07]" aria-hidden="true">
+      <div
+        className="pointer-events-none absolute left-[-100px] bottom-[8%] z-0 w-[560px] -rotate-[22deg] opacity-[0.07]"
+        aria-hidden="true"
+      >
         <Image src="/stars.png" alt="" width={560} height={560} className="w-full h-auto" />
       </div>
-      <div className="pointer-events-none absolute left-[38%] top-[-50px] z-0 w-[350px] rotate-[50deg] opacity-[0.05]" aria-hidden="true">
+      <div
+        className="pointer-events-none absolute left-[38%] top-[-50px] z-0 w-[350px] rotate-[50deg] opacity-[0.05]"
+        aria-hidden="true"
+      >
         <Image src="/engi.png" alt="" width={350} height={350} className="w-full h-auto" />
       </div>
 

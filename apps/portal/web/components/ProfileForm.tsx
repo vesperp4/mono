@@ -20,10 +20,7 @@ interface EditableFields {
 }
 
 type SaveStatus =
-  | { kind: "idle" }
-  | { kind: "saving" }
-  | { kind: "saved" }
-  | { kind: "error"; message: string };
+  { kind: "idle" } | { kind: "saving" } | { kind: "saved" } | { kind: "error"; message: string };
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "";
 
@@ -46,9 +43,7 @@ export default function ProfileForm({
   const [form, setForm] = useState<EditableFields>(() => editableFrom(member));
   const [status, setStatus] = useState<SaveStatus>({ kind: "idle" });
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
     setStatus({ kind: "idle" });
@@ -129,8 +124,8 @@ export default function ProfileForm({
           {member.firstName} {member.lastName}
         </h1>
         <p className="mt-4 text-sm text-zinc-400 leading-relaxed">
-          Keep your contact info and academic details up to date. Your
-          institutional email and membership status are managed by the chapter.
+          Keep your contact info and academic details up to date. Your institutional email and
+          membership status are managed by the chapter.
         </p>
       </div>
 
@@ -140,10 +135,7 @@ export default function ProfileForm({
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
         <form onSubmit={handleSubmit} className="space-y-0">
-          <ReadOnlyField
-            label="Institutional Email"
-            value={member.institutionalEmail}
-          />
+          <ReadOnlyField label="Institutional Email" value={member.institutionalEmail} />
           <ReadOnlyField label="Membership Status" value="">
             <StatusBadge status={member.status} />
           </ReadOnlyField>
@@ -205,10 +197,7 @@ export default function ProfileForm({
             </p>
           )}
           {status.kind === "saved" && (
-            <p
-              className="pt-3 text-xs text-emerald-400 tracking-wide"
-              role="status"
-            >
+            <p className="pt-3 text-xs text-emerald-400 tracking-wide" role="status">
               Profile saved.
             </p>
           )}

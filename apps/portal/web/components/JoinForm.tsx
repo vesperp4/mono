@@ -76,8 +76,8 @@ export default function JoinForm() {
           </p>
           <h1 className="mt-4 text-3xl font-bold tracking-tight">Become Part of the Mission.</h1>
           <p className="mt-4 text-sm text-zinc-400 leading-relaxed">
-            Open to PUPR students, faculty, and mentors. We&apos;ll send a confirmation link to
-            your institutional email to verify your affiliation.
+            Open to PUPR students, faculty, and mentors. We&apos;ll send a confirmation link to your
+            institutional email to verify your affiliation.
           </p>
         </div>
 
@@ -89,7 +89,13 @@ export default function JoinForm() {
           {submitted ? (
             <div className="border border-zinc-800 p-12 text-center">
               <div className="w-12 h-12 border border-zinc-700 flex items-center justify-center mx-auto mb-6">
-                <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <svg
+                  className="w-5 h-5 text-white"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={1.5}
+                >
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                 </svg>
               </div>
@@ -163,9 +169,7 @@ export default function JoinForm() {
                 required
               />
 
-              {error && (
-                <p className="pt-3 text-xs text-red-400 tracking-wide">{error}</p>
-              )}
+              {error && <p className="pt-3 text-xs text-red-400 tracking-wide">{error}</p>}
 
               <div className="pt-px">
                 <button

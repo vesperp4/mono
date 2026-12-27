@@ -54,9 +54,7 @@ function RosterCard({ member }: { member: TeamMember }) {
       </div>
 
       <h3 className="text-lg font-bold text-zinc-900 leading-tight mb-1">{member.name}</h3>
-      <p className="text-xs font-semibold tracking-widest uppercase text-zinc-400">
-        {member.role}
-      </p>
+      <p className="text-xs font-semibold tracking-widest uppercase text-zinc-400">{member.role}</p>
 
       {(member.linkedinUrl || member.githubUrl) && (
         <div className="mt-5 flex items-center gap-3">

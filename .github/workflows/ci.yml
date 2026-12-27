@@ -49,7 +49,7 @@ jobs:
       # checks are a property of time, not of the PR diff.
 
       - name: Check Formatting
-        run: pnpm turbo format-check
+        run: pnpm format-check
 
       - name: Lint, Typecheck & Build
         run: pnpm turbo lint typecheck build

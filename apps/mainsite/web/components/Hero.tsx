@@ -82,7 +82,8 @@ export default function Hero() {
               transition={{ duration: 0.7, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
               className="text-sm md:text-base text-white/50 max-w-xl leading-relaxed mb-10"
             >
-              A student association uniting cybersecurity, artificial intelligence, engineering, and national security within PUPR&apos;s ECECS Department.
+              A student association uniting cybersecurity, artificial intelligence, engineering, and
+              national security within PUPR&apos;s ECECS Department.
             </motion.p>
 
             {/* CTA Buttons */}
@@ -106,7 +107,6 @@ export default function Hero() {
               </a>
             </motion.div>
           </div>
-
         </div>
       </div>
 

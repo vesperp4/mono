@@ -12,10 +12,16 @@ export default function ObjectivesList() {
   return (
     <section className="relative overflow-hidden bg-white py-32 md:py-48">
       {/* Decorative background layer */}
-      <div className="pointer-events-none absolute left-[-70px] top-[10%] z-0 w-[400px] -rotate-[18deg] opacity-[0.06]" aria-hidden="true">
+      <div
+        className="pointer-events-none absolute left-[-70px] top-[10%] z-0 w-[400px] -rotate-[18deg] opacity-[0.06]"
+        aria-hidden="true"
+      >
         <Image src="/cyber.png" alt="" width={400} height={400} className="w-full h-auto" />
       </div>
-      <div className="pointer-events-none absolute right-[-90px] bottom-[4%] z-0 w-[500px] rotate-[30deg] opacity-[0.05]" aria-hidden="true">
+      <div
+        className="pointer-events-none absolute right-[-90px] bottom-[4%] z-0 w-[500px] rotate-[30deg] opacity-[0.05]"
+        aria-hidden="true"
+      >
         <Image src="/stars.png" alt="" width={500} height={500} className="w-full h-auto" />
       </div>
 

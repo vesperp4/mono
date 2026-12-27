@@ -65,12 +65,8 @@ function resourceName(resourceId: string): string {
  * `vesperp4-<env>-rg`. Returns undefined for anything else rather than
  * guessing, so an unexpected resource does not get mislabelled as prod.
  */
-export function environmentFromResourceId(
-  resourceId: string,
-): string | undefined {
-  const match = /\/resource[gG]roups\/vesperp4-([a-z0-9]+)-rg\//.exec(
-    resourceId,
-  );
+export function environmentFromResourceId(resourceId: string): string | undefined {
+  const match = /\/resource[gG]roups\/vesperp4-([a-z0-9]+)-rg\//.exec(resourceId);
   return match?.[1];
 }
 
@@ -107,9 +103,7 @@ export function formatAzureAlert(alert: AzureCommonAlert): SlackMessage {
     fields.push({ label: "Signal", value: essentials.signalType });
   }
 
-  const when = resolved
-    ? essentials.resolvedDateTime
-    : essentials.firedDateTime;
+  const when = resolved ? essentials.resolvedDateTime : essentials.firedDateTime;
 
   const rule = essentials.alertRule ?? "Azure Monitor alert";
 
@@ -118,9 +112,7 @@ export function formatAzureAlert(alert: AzureCommonAlert): SlackMessage {
     title: resolved ? `Resolved: ${rule}` : rule,
     body: essentials.description || undefined,
     fields,
-    context: when
-      ? `${resolved ? "Resolved" : "Fired"} ${when}`
-      : undefined,
+    context: when ? `${resolved ? "Resolved" : "Fired"} ${when}` : undefined,
     link: essentials.alertId
       ? { text: "Open in Azure", url: alertPortalUrl(essentials.alertId) }
       : undefined,

@@ -43,10 +43,7 @@ afterEach(() => {
 
 describe("routing", () => {
   it("answers /health without a token", async () => {
-    const response = await worker.fetch(
-      new Request("https://relay.test/health"),
-      ENV,
-    );
+    const response = await worker.fetch(new Request("https://relay.test/health"), ENV);
 
     expect(response.status).toBe(200);
     await expect(response.json()).resolves.toEqual({ status: "ok" });
@@ -75,18 +72,12 @@ describe("auth", () => {
   });
 
   it("rejects a wrong token of the same length", async () => {
-    const response = await worker.fetch(
-      post("/azure?token=s3cret-tokeX", AZURE_ALERT),
-      ENV,
-    );
+    const response = await worker.fetch(post("/azure?token=s3cret-tokeX", AZURE_ALERT), ENV);
     expect(response.status).toBe(401);
   });
 
   it("accepts the token in the query string, as Azure action groups require", async () => {
-    const response = await worker.fetch(
-      post("/azure?token=s3cret-token", AZURE_ALERT),
-      ENV,
-    );
+    const response = await worker.fetch(post("/azure?token=s3cret-token", AZURE_ALERT), ENV);
     expect(response.status).toBe(200);
   });
 
@@ -145,10 +136,7 @@ describe("POST /azure", () => {
   it("returns 502 so Azure Monitor retries when Slack is down", async () => {
     slack.mockResolvedValue(new Response("no_service", { status: 404 }));
 
-    const response = await worker.fetch(
-      post("/azure?token=s3cret-token", AZURE_ALERT),
-      ENV,
-    );
+    const response = await worker.fetch(post("/azure?token=s3cret-token", AZURE_ALERT), ENV);
     expect(response.status).toBe(502);
   });
 
@@ -164,10 +152,10 @@ describe("POST /azure", () => {
   });
 
   it("fails loudly when the Slack webhook is not configured", async () => {
-    const response = await worker.fetch(
-      post("/azure?token=s3cret-token", AZURE_ALERT),
-      { ...ENV, SLACK_WEBHOOK_ALERTS: "" },
-    );
+    const response = await worker.fetch(post("/azure?token=s3cret-token", AZURE_ALERT), {
+      ...ENV,
+      SLACK_WEBHOOK_ALERTS: "",
+    });
     expect(response.status).toBe(500);
   });
 });
@@ -199,8 +187,8 @@ describe("parseGenericMessage", () => {
   });
 
   it("drops a link with no url", () => {
-    expect(parseGenericMessage({ title: "t", link: { text: "x" } })).toMatchObject(
-      { link: undefined },
-    );
+    expect(parseGenericMessage({ title: "t", link: { text: "x" } })).toMatchObject({
+      link: undefined,
+    });
   });
 });
