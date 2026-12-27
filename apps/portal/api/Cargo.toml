@@ -56,6 +56,7 @@ url = "2"
 uuid = { version = "1", features = ["serde", "v4"] }
 
 [dev-dependencies]
+aws-lc-rs = "1"
 # tower (util) + http-body-util drive the router in-process in the HTTP-level
 # integration tests (tests/members_me.rs). Both are already in the tree as
 # axum dependencies — no new crates in the lockfile.

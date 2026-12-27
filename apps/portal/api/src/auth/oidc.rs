@@ -473,6 +473,11 @@ fn validate_claims(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use aws_lc_rs::{
+        rand::SystemRandom,
+        rsa::{KeyPair, KeySize},
+        signature::{KeyPair as _, RSA_PKCS1_SHA256},
+    };
 
     const CLIENT_ID: &str = "11111111-1111-1111-1111-111111111111";
     const TENANT_ID: &str = "22222222-2222-2222-2222-222222222222";
@@ -492,6 +497,92 @@ mod tests {
             nonce: Some(NONCE.to_string()),
             preferred_username: Some("Jane.Doe@students.pupr.edu".to_string()),
             email: None,
+        }
+    }
+
+    fn b64(bytes: impl AsRef<[u8]>) -> String {
+        base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(bytes)
+    }
+
+    fn rsa_key() -> KeyPair {
+        KeyPair::generate(KeySize::Rsa2048).expect("generate RSA key")
+    }
+
+    fn signed_token(key: &KeyPair, header: serde_json::Value) -> String {
+        let payload = serde_json::json!({ "aud": CLIENT_ID, "iss": issuer(), "exp": NOW });
+        let message = format!("{}.{}", b64(header.to_string()), b64(payload.to_string()));
+        let mut signature = vec![0; key.public_modulus_len()];
+        key.sign(
+            &RSA_PKCS1_SHA256,
+            &SystemRandom::new(),
+            message.as_bytes(),
+            &mut signature,
+        )
+        .expect("sign token");
+        format!("{message}.{}", b64(signature))
+    }
+
+    /// Config whose JWKS cache already holds `key`, so nothing hits the network.
+    async fn config_trusting(key: &KeyPair) -> OidcConfig {
+        let config = OidcConfig::new(
+            CLIENT_ID.to_string(),
+            TENANT_ID.to_string(),
+            "https://api.example.test/callback".to_string(),
+            ClientCredential::Secret("unused".to_string()),
+        )
+        .expect("config");
+        let public = key.public_key();
+        let components = (
+            b64(public.modulus().big_endian_without_leading_zero()),
+            b64(public.exponent().big_endian_without_leading_zero()),
+        );
+        *config.jwks.write().await = Some(CachedJwks {
+            keys: HashMap::from([("kid-1".to_string(), components)]),
+        });
+        config
+    }
+
+    fn rs256_header() -> serde_json::Value {
+        serde_json::json!({ "alg": "RS256", "typ": "JWT", "kid": "kid-1" })
+    }
+
+    #[tokio::test]
+    async fn accepts_token_signed_by_jwks_key() {
+        let key = rsa_key();
+        let config = config_trusting(&key).await;
+        let claims = config
+            .verify_signature(&signed_token(&key, rs256_header()))
+            .await
+            .expect("valid signature");
+        assert_eq!(claims.aud, CLIENT_ID);
+    }
+
+    #[tokio::test]
+    async fn rejects_token_signed_by_another_key() {
+        let config = config_trusting(&rsa_key()).await;
+        let forged = signed_token(&rsa_key(), rs256_header());
+        assert!(config.verify_signature(&forged).await.is_err());
+    }
+
+    #[tokio::test]
+    async fn rejects_tampered_payload() {
+        let key = rsa_key();
+        let config = config_trusting(&key).await;
+        let token = signed_token(&key, rs256_header());
+        let parts: Vec<&str> = token.split('.').collect();
+        let payload = serde_json::json!({ "aud": "attacker", "iss": issuer(), "exp": NOW });
+        let tampered = format!("{}.{}.{}", parts[0], b64(payload.to_string()), parts[2]);
+        assert!(config.verify_signature(&tampered).await.is_err());
+    }
+
+    #[tokio::test]
+    async fn rejects_non_rs256_algorithms() {
+        let key = rsa_key();
+        let config = config_trusting(&key).await;
+        for alg in ["none", "HS256", "RS512"] {
+            let header = serde_json::json!({ "alg": alg, "kid": "kid-1" });
+            let token = signed_token(&key, header);
+            assert!(config.verify_signature(&token).await.is_err(), "{alg}");
         }
     }
 
