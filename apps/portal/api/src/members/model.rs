@@ -1,5 +1,5 @@
-use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
+use time::OffsetDateTime;
 use uuid::Uuid;
 
 /// Allowed department slugs — must match the web form's `<option value>`s
@@ -79,8 +79,10 @@ pub struct MemberProfile {
     pub newsletter_opt_in: bool,
     /// When the member confirmed their institutional address (their "joined"
     /// moment); `NULL` only while still pending, which `/me` can't be.
-    pub verified_at: Option<DateTime<Utc>>,
-    pub created_at: DateTime<Utc>,
+    #[serde(with = "time::serde::rfc3339::option")]
+    pub verified_at: Option<OffsetDateTime>,
+    #[serde(with = "time::serde::rfc3339")]
+    pub created_at: OffsetDateTime,
 }
 
 /// Minimal member row used internally to decide resend vs. no-op.
@@ -101,5 +103,35 @@ impl StatusResponse {
         Self {
             status: status.to_string(),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use time::macros::datetime;
+
+    #[test]
+    fn profile_timestamps_serialize_as_rfc3339() {
+        let mut profile = MemberProfile {
+            id: Uuid::nil(),
+            first_name: String::new(),
+            last_name: String::new(),
+            personal_email: String::new(),
+            institutional_email: String::new(),
+            concentration: String::new(),
+            department: String::new(),
+            status: String::new(),
+            newsletter_opt_in: false,
+            verified_at: Some(datetime!(2026-03-02 01:04:05.123456 UTC)),
+            created_at: datetime!(2026-03-01 21:04:05 UTC),
+        };
+        let json = serde_json::to_value(&profile).unwrap();
+        assert_eq!(json["verifiedAt"], "2026-03-02T01:04:05.123456Z");
+        assert_eq!(json["createdAt"], "2026-03-01T21:04:05Z");
+
+        profile.verified_at = None;
+        let json = serde_json::to_value(&profile).unwrap();
+        assert!(json["verifiedAt"].is_null());
     }
 }
