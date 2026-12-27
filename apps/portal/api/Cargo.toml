@@ -25,7 +25,6 @@ axum-extra = { version = "0.12", features = ["cookie"] }
 azure_core = "1.0.0"
 azure_identity = "1.0.0"
 base64 = "0.23"
-chrono = { version = "0.4", features = ["serde"] }
 hex = "0.4"
 # 10.x makes the crypto backend an explicit choice: aws_lc_rs over rust_crypto
 # because aws-lc is already in the tree (via the Azure SDK) and rust_crypto
@@ -46,10 +45,9 @@ sqlx = { version = "0.9", default-features = false, features = [
     "migrate",
     "macros",
     "uuid",
-    "chrono",
+    "time",
 ] }
-# The `cookie` crate under axum-extra speaks `time` (not `chrono`) for Max-Age.
-time = "0.3"
+time = { version = "0.3", features = ["formatting", "macros", "serde-well-known"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal", "sync"] }
 tower-http = { version = "0.6", features = ["cors", "limit", "timeout"] }
 tracing = "0.1"

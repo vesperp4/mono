@@ -1,5 +1,5 @@
-use chrono::{Duration, Utc};
 use sqlx::PgPool;
+use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
 
 use crate::members::model::{MemberProfile, MemberRow};
@@ -125,7 +125,7 @@ pub async fn issue_token(
 ) -> Result<String, sqlx::Error> {
     let token = generate_token();
     let hash = hash_token(&token);
-    let expires_at = Utc::now() + Duration::hours(ttl_hours);
+    let expires_at = OffsetDateTime::now_utc() + Duration::hours(ttl_hours);
 
     sqlx::query(
         "UPDATE member_verifications SET consumed_at = now()

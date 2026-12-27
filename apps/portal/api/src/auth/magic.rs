@@ -5,8 +5,8 @@
 //! token is only ever issued to an already-active member, and consuming one
 //! never touches member status or `verified_at`.
 
-use chrono::{Duration, Utc};
 use sqlx::PgPool;
+use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
 
 use crate::token::{generate_token, hash_token};
@@ -35,7 +35,7 @@ pub async fn request_login_token(
 
     let token = generate_token();
     let hash = hash_token(&token);
-    let expires_at = Utc::now() + Duration::minutes(ttl_minutes);
+    let expires_at = OffsetDateTime::now_utc() + Duration::minutes(ttl_minutes);
 
     sqlx::query(
         "UPDATE login_tokens SET consumed_at = now()
