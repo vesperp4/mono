@@ -1427,6 +1427,7 @@ dependencies = [
  "anyhow",
  "arc-swap",
  "async-trait",
+ "aws-lc-rs",
  "axum",
  "axum-extra",
  "azure_core",
