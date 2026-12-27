@@ -13,8 +13,8 @@
 //! nowhere else.
 
 use axum_extra::extract::cookie::{Cookie, SameSite};
-use chrono::{Duration, Utc};
 use sqlx::PgPool;
+use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
 
 use crate::token::{generate_token, hash_token};
@@ -54,7 +54,7 @@ pub async fn mint_session(
 ) -> Result<String, sqlx::Error> {
     let token = generate_token();
     let hash = hash_token(&token);
-    let expires_at = Utc::now() + Duration::days(ttl_days);
+    let expires_at = OffsetDateTime::now_utc() + Duration::days(ttl_days);
 
     sqlx::query(
         "INSERT INTO sessions (member_id, token_hash, expires_at)
@@ -115,7 +115,7 @@ pub async fn revoke_session(db: &PgPool, raw_token: &str) -> Result<(), sqlx::Er
 /// portal — but not on cross-site subrequests), scoped per [`CookieConfig`].
 pub fn session_cookie(raw_token: &str, cfg: &CookieConfig, ttl_days: i64) -> Cookie<'static> {
     let mut cookie = base_cookie(cfg, raw_token.to_string());
-    cookie.set_max_age(time::Duration::days(ttl_days));
+    cookie.set_max_age(Duration::days(ttl_days));
     cookie
 }
 
@@ -123,7 +123,7 @@ pub fn session_cookie(raw_token: &str, cfg: &CookieConfig, ttl_days: i64) -> Coo
 /// one. Attributes must match [`session_cookie`] or browsers keep both.
 pub fn clear_session_cookie(cfg: &CookieConfig) -> Cookie<'static> {
     let mut cookie = base_cookie(cfg, String::new());
-    cookie.set_max_age(time::Duration::ZERO);
+    cookie.set_max_age(Duration::ZERO);
     cookie
 }
 

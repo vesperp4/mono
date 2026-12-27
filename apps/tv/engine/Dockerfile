@@ -1,6 +1,6 @@
 # Build from the repo root so pnpm can resolve the workspace:
 #   docker build -f apps/tv/engine/Dockerfile .
-FROM node:20-alpine AS base
+FROM node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 AS base
 RUN corepack enable
 
 FROM base AS build
@@ -15,7 +15,7 @@ RUN pnpm --filter tv-engine build
 # workspace deps, so legacy copy-deploy is correct.
 RUN pnpm --filter tv-engine --prod deploy --legacy /out
 
-FROM node:20-alpine AS runtime
+FROM node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 RUN addgroup -S app && adduser -S app -G app

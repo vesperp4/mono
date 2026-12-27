@@ -254,6 +254,18 @@ zero reviews rather than erroring, which looks exactly like everything working.
 
 ---
 
+### When a security scan finds something
+
+`npm Audit` and `Portal API Security Scan` run daily. Each scan keeps one tracking issue: it
+fails and comments only when a **new** advisory appears, refreshes the issue silently while
+known ones stay open, and closes the issue once it is clean. A green scheduled run can
+therefore still have an open tracking issue. The open issue is the to-do list.
+
+`Security Fix PR` runs after them and opens a lockfile-only PR for anything fixable within the
+allowed version ranges. Review and merge it like any other PR. What it cannot fix needs a
+person: upgrade the parent package, then try a bounded override, and ignore only as a last
+resort.
+
 ## 6. Traps that will cost you an afternoon
 
 Collected from real incidents in this repo. Put the relevant ones into issue bodies rather

@@ -65,7 +65,7 @@ async fn join_then_confirm_activates_member() {
         .expect("issue token");
     assert!(repo::confirm_token(&pool, &token).await.expect("confirm"));
 
-    let (status, verified_at): (String, Option<chrono::DateTime<chrono::Utc>>) =
+    let (status, verified_at): (String, Option<time::OffsetDateTime>) =
         sqlx::query_as("SELECT status, verified_at FROM members WHERE id = $1")
             .bind(member_id)
             .fetch_one(&pool)

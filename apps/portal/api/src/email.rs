@@ -1,5 +1,14 @@
 use anyhow::Context;
 use async_trait::async_trait;
+use time::{format_description::BorrowedFormatItem, macros::format_description, OffsetDateTime};
+
+const HTTP_DATE: &[BorrowedFormatItem<'_>] = format_description!(
+    "[weekday repr:short], [day] [month repr:short] [year] [hour]:[minute]:[second] GMT"
+);
+
+fn http_date(at: OffsetDateTime) -> Result<String, time::error::Format> {
+    at.to_offset(time::UtcOffset::UTC).format(HTTP_DATE)
+}
 
 /// Sends transactional email. The concrete provider (Azure Communication
 /// Services, Resend, …) is chosen later; handlers depend only on this trait, so
@@ -123,9 +132,7 @@ impl AcsEmailSender {
 
         // Repeatability headers make a retried POST idempotent on ACS's side.
         let request_id = uuid::Uuid::new_v4().to_string();
-        let first_sent = chrono::Utc::now()
-            .format("%a, %d %b %Y %H:%M:%S GMT")
-            .to_string();
+        let first_sent = http_date(OffsetDateTime::now_utc())?;
 
         let resp = self
             .http
@@ -185,5 +192,19 @@ impl EmailSender for AcsEmailSender {
 
         self.send(to, "Your VESPER P4 sign-in link", &plain_text, &html)
             .await
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use time::macros::datetime;
+
+    #[test]
+    fn http_date_is_imf_fixdate_in_gmt() {
+        assert_eq!(
+            http_date(datetime!(2026-03-01 21:04:05 -4)).unwrap(),
+            "Mon, 02 Mar 2026 01:04:05 GMT"
+        );
     }
 }
