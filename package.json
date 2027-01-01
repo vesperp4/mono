@@ -10,8 +10,8 @@
     "format-check": "prettier --check \"{apps,packages,scripts}/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs,css}\""
   },
   "devDependencies": {
-    "prettier": "^3.9.9",
-    "turbo": "^2.11.4",
+    "prettier": "^3.10.3",
+    "turbo": "^2.11.18",
     "typescript": "^6.0.3"
   },
   "pnpm": {
